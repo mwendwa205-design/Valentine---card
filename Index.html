@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Eliza ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+}
+
+/* Card container */
+.scene {
+  width: 320px;
+  height: 420px;
+  perspective: 1200px;
+}
+
+/* Card */
+.card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 1.2s ease;
+  cursor: pointer;
+}
+
+.card.open {
+  transform: rotateY(-180deg);
+}
+
+/* Front & inside */
+.face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+/* Front cover */
+.front {
+  background: #e63946;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.front h1 {
+  font-size: 28px;
+}
+
+.front p {
+  opacity: 0.9;
+}
+
+/* Inside */
+.inside {
+  background: #fff;
+  transform: rotateY(180deg);
+  padding: 25px;
+  text-align: center;
+}
+
+.inside h2 {
+  color: #e63946;
+  margin-bottom: 10px;
+}
+
+.inside p {
+  color: #444;
+  font-size: 16px;
+}
+
+.signature {
+  margin-top: 25px;
+  font-weight: bold;
+  color: #e63946;
+}
+
+/* Hearts */
+.heart {
+  position: absolute;
+  color: #ff3366;
+  font-size: 20px;
+  animation: floatUp 4s linear forwards;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-600px) scale(1.8);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+  <div class="card" onclick="openCard()">
+    
+    <div class="face front">
+      <h1>❤️ Tap to Open ❤️</h1>
+      <p>For Eliza</p>
+    </div>
+
+    <div class="face inside">
+      <h2>Happy Valentine’s Day</h2>
+      <p>
+        Eliza,<br><br>
+        This is just a small card,<br>
+        but the feeling behind it is real 💖<br><br>
+        You make things brighter<br>
+        just by being you.
+      </p>
+      <div class="signature">
+        — Dennis ❤️
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Music -->
+<audio id="music" src="music.mp3"></audio>
+
+<script>
+let opened = false;
+
+function openCard() {
+  if (opened) return;
+  opened = true;
+
+  document.querySelector('.card').classList.add('open');
+  document.getElementById('music').play();
+
+  // Heart blast
+  for (let i = 0; i < 40; i++) {
+    createHeart();
+  }
+}
+
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.innerHTML = '❤️';
+  heart.style.left = Math.random() * window.innerWidth + 'px';
+  heart.style.bottom = '-20px';
+  heart.style.fontSize = (16 + Math.random() * 24) + 'px';
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 4000);
+}
+</script>
+
+</body>
+  </html>
